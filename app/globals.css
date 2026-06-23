@@ -1,0 +1,302 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-cormorant);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --color-amber: var(--amber);
+  --color-terminal: var(--terminal);
+  --color-gain: var(--green);
+  --color-loss: var(--red);
+  --color-neutral: var(--muted-foreground);
+}
+
+:root {
+  /* Oak Capital — organic forest palette (Oakstedt reference) */
+  --background: #060F0A;
+  --foreground: #EEF0E8;        /* reference --ink */
+  --card: rgba(16,42,31,0.5);
+  --card-foreground: #EEF0E8;
+  --popover: #0A1A10;
+  --popover-foreground: #EEF0E8;
+  --primary: #A9B8AD;           /* sage */
+  --primary-foreground: #060F0A;
+  --secondary: #0F2418;
+  --secondary-foreground: #A9B8AD;
+  --muted: #0F2418;
+  --muted-foreground: #A9B8AD;  /* reference --sage */
+  --accent: #16352780;
+  --accent-foreground: #EEF0E8;
+  --destructive: #FF4444;
+  --border: #163527;
+  --input: #0F2418;
+  --ring: #A9B8AD;
+  --radius: 0.625rem;           /* 10px — softer, reference-style */
+  --chart-1: #A9B8AD;
+  --chart-2: #00CC6A;
+  --chart-3: #26C6DA;
+  --chart-4: #E6C547;
+  --chart-5: #AB47BC;
+  --sidebar: #060F0A;
+  --sidebar-foreground: #EEF0E8;
+  --sidebar-primary: #A9B8AD;
+  --sidebar-primary-foreground: #060F0A;
+  --sidebar-accent: #0F2418;
+  --sidebar-accent-foreground: #EEF0E8;
+  --sidebar-border: #163527;
+  --sidebar-ring: #A9B8AD;
+
+  /* Trading signal colours */
+  --green: #00CC6A;
+  --red:   #FF4444;
+  --amber: #E6C547;
+
+  /* Sage terminal accent — matches reference */
+  --terminal: #A9B8AD;
+  --kicker:   #5C7A6A;   /* reference --kicker, for labels */
+  --sagedim:  #7D9488;   /* reference --sagedim */
+
+  /* Panel depth */
+  --panel-shadow: 0 2px 8px rgba(0,0,0,0.5), 0 0 0 1px rgba(22,53,39,0.4);
+  --panel-shadow-hover: 0 4px 16px rgba(0,0,0,0.6), 0 0 0 1px rgba(42,82,64,0.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply text-foreground;
+    background: radial-gradient(circle at 50% 0%, #0d2218 0%, #081410 38%, #060f0a 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: var(--font-inter), 'Inter', -apple-system, sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    line-height: 1.6;
+  }
+  html {
+    color-scheme: dark;
+  }
+  h1, h2, h3, h4 {
+    color: #EEF0E8;
+  }
+}
+
+/* Heading — Cormorant Garamond italic */
+.font-heading {
+  font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+}
+
+/* Keep monospace only for financial data */
+.font-mono {
+  font-family: var(--font-geist-mono), 'Courier New', monospace !important;
+}
+
+/* Silver gradient — reference brand treatment */
+.text-silver {
+  background: linear-gradient(150deg, #f7f9f4, #d8dcd2 35%, #b9c2b8 55%, #eef0e8 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Utility palette */
+.text-gain    { color: #00CC6A; }
+.text-loss    { color: #FF4444; }
+.text-neutral { color: #7D9488; }   /* reference --sagedim */
+.text-terminal { color: #A9B8AD; }  /* reference --sage */
+.text-amber   { color: #E6C547; }
+.text-kicker  { color: #5C7A6A; }   /* reference --kicker */
+
+.bg-panel     { background: linear-gradient(165deg, rgba(16,42,31,0.5), rgba(10,26,19,0.3)); }
+.bg-panel-alt { background: rgba(10,26,19,0.4); }
+.border-panel { border-color: rgba(22,53,39,0.5); }
+
+.ticker-gain  { color: #00CC6A; font-weight: 600; }
+.ticker-loss  { color: #FF4444; font-weight: 600; }
+
+/* Panel card — reference card style: semi-transparent, soft radius */
+.panel-card {
+  background: linear-gradient(165deg, rgba(16,42,31,0.5), rgba(10,26,19,0.3));
+  border: 1px solid rgba(22,53,39,0.5);
+  border-radius: 12px;
+  box-shadow: var(--panel-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.panel-card:hover {
+  border-color: rgba(42,82,64,0.7);
+  box-shadow: var(--panel-shadow-hover);
+}
+
+/* Signal glow */
+.glow-gain { box-shadow: 0 0 16px rgba(0,204,106,0.14); }
+.glow-loss { box-shadow: 0 0 16px rgba(255,68,68,0.14); }
+
+/* Pulse dot — live indicator */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,204,106,0.5); }
+  50%       { opacity: 0.7; box-shadow: 0 0 0 4px rgba(0,204,106,0); }
+}
+.live-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #00CC6A;
+  animation: live-pulse 2s ease-in-out infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Ticker tape */
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker 80s linear infinite;
+  display: flex;
+  width: max-content;
+}
+.animate-ticker:hover { animation-play-state: paused; }
+
+/* Top-nav glass — overridden per theme */
+.top-nav-glass {
+  background: rgba(8,20,16,0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(22,53,39,0.5), 0 2px 12px rgba(0,0,0,0.4);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #060F0A; }
+::-webkit-scrollbar-thumb { background: rgba(22,53,39,0.8); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(42,82,64,0.9); }
+
+/* ─── LIGHT MODE ──────────────────────────────────────────── */
+html.light {
+  color-scheme: light;
+}
+
+html.light :root {
+  --background: #F1F4EF;
+  --foreground: #1A2A1E;
+  --card: rgba(215,232,220,0.65);
+  --card-foreground: #1A2A1E;
+  --popover: #E6EFE9;
+  --popover-foreground: #1A2A1E;
+  --primary: #3A6850;
+  --primary-foreground: #F1F4EF;
+  --secondary: #D8EDE0;
+  --secondary-foreground: #3A6850;
+  --muted: #E3EDE6;
+  --muted-foreground: #4A6B58;
+  --accent: rgba(75,125,95,0.12);
+  --accent-foreground: #1A2A1E;
+  --destructive: #C42020;
+  --border: rgba(75,125,95,0.28);
+  --input: #E3EDE6;
+  --ring: #3A6850;
+  --green: #007A3D;
+  --red:   #C42020;
+  --amber: #A07E00;
+  --terminal: #3A6850;
+  --kicker:   #2B5438;
+  --sagedim:  #567068;
+  --panel-shadow: 0 2px 8px rgba(0,0,0,0.07), 0 0 0 1px rgba(75,125,95,0.2);
+  --panel-shadow-hover: 0 4px 16px rgba(0,0,0,0.11), 0 0 0 1px rgba(75,125,95,0.38);
+}
+
+html.light body {
+  background: radial-gradient(circle at 50% 0%, #DDEAE2 0%, #EAF0EB 38%, #F1F4EF 100%);
+}
+
+html.light h1, html.light h2, html.light h3, html.light h4 {
+  color: #1A2A1E;
+}
+
+html.light .text-silver {
+  background: linear-gradient(150deg, #1A2A1E, #2D5040 35%, #3A6850 55%, #1A2A1E 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.light .text-gain    { color: #007A3D; }
+html.light .text-loss    { color: #C42020; }
+html.light .text-neutral { color: #567068; }
+html.light .text-terminal { color: #3A6850; }
+html.light .text-amber   { color: #A07E00; }
+html.light .text-kicker  { color: #2B5438; }
+
+html.light .bg-panel     { background: linear-gradient(165deg, rgba(215,232,220,0.75), rgba(230,242,234,0.55)); }
+html.light .bg-panel-alt { background: rgba(215,232,220,0.55); }
+html.light .border-panel { border-color: rgba(75,125,95,0.28); }
+
+html.light .ticker-gain  { color: #007A3D; }
+html.light .ticker-loss  { color: #C42020; }
+
+html.light .panel-card {
+  background: linear-gradient(165deg, rgba(215,232,220,0.75), rgba(230,242,234,0.55));
+  border-color: rgba(75,125,95,0.28);
+}
+html.light .panel-card:hover {
+  border-color: rgba(75,125,95,0.48);
+}
+
+html.light .glow-gain { box-shadow: 0 0 16px rgba(0,122,61,0.12); }
+html.light .glow-loss { box-shadow: 0 0 16px rgba(196,32,32,0.12); }
+
+html.light .live-dot { background: #007A3D; }
+
+html.light .top-nav-glass {
+  background: rgba(236,243,238,0.88);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(75,125,95,0.3), 0 2px 12px rgba(0,0,0,0.06);
+}
+
+html.light ::-webkit-scrollbar-track { background: #F1F4EF; }
+html.light ::-webkit-scrollbar-thumb { background: rgba(75,125,95,0.35); }
+html.light ::-webkit-scrollbar-thumb:hover { background: rgba(75,125,95,0.55); }
