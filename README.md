@@ -1,4 +1,4 @@
-# Oak Capital — Private Research Terminal
+# chazinvesting — Private Research Terminal
 
 A Bloomberg Terminal-style stock research app. Self-hosted, no subscription, no cloud. Powered by real market data and Claude Code for AI-driven analysis.
 

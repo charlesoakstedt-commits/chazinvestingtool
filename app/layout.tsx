@@ -27,7 +27,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Oak Capital — Private Research Terminal",
+  title: "chazinvesting — Private Research Terminal",
   description: "Private stock research and portfolio analysis",
 };
 
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <TickerTape />
             <main className="flex-1">{children}</main>
             <footer className="border-t border-panel px-6 py-2 text-xs text-muted-foreground flex items-center justify-between">
-              <span className="tracking-wide">Oak Capital — Analysis is model-generated opinion. Trades execute with <strong className="font-medium text-foreground/60">real money</strong> at your own risk.</span>
+              <span className="tracking-wide">chazinvesting — Analysis is model-generated opinion. Trades execute with <strong className="font-medium text-foreground/60">real money</strong> at your own risk.</span>
               <span className="text-terminal tracking-widest text-[10px]">LIVE</span>
             </footer>
           </>

@@ -98,7 +98,7 @@ export function TopNav() {
       {/* Wordmark — Cormorant Garamond italic, silver gradient */}
       <Link href="/dashboard" className="shrink-0">
         <span className="font-heading text-[22px] tracking-[0.1em] leading-none text-silver">
-          Oak Capital
+          chazinvesting
         </span>
       </Link>
 
